@@ -122,12 +122,12 @@
         <p class="text-center text-xs text-emerald-100/35 mt-6">© 2026 Morso cafe</p>
     </footer>
 
-    <!-- پەنجەرا هویربینییێ (Popup Modal) دگەل پاشبنەمایێ تەڵخ -->
-    <div id="item-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#030a08]/85 backdrop-blur-md p-0 sm:p-4 transition-opacity">
-        <div class="bg-[#0e221b] border border-white/10 w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] overflow-hidden shadow-2xl">
+    <!-- پەنجەرا هویربینییێ (Popup Modal) ل ناڤەڕاستا شاشێ دگەل وێنێ پڕ -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#030a08]/85 backdrop-blur-md p-4 transition-opacity">
+        <div class="bg-[#0e221b] border border-white/10 w-full max-w-lg rounded-[2rem] overflow-hidden shadow-2xl">
             <div class="relative h-72 sm:h-96 w-full overflow-hidden bg-[#07130f]">
-                <img id="modal-bg-blur" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-110">
-                <img id="modal-img" src="" alt="" class="relative z-10 w-full h-full object-contain">
+                <img id="modal-bg-blur" src="" alt="" aria-hidden="true" class="hidden">
+                <img id="modal-img" src="" alt="" class="relative z-10 w-full h-full object-cover">
                 
                 <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#0e221b] via-transparent to-transparent pointer-events-none"></div>
                 <button onclick="closeModal()" class="absolute z-30 top-4 end-4 bg-black/60 hover:bg-[#e07a38] text-white w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition">

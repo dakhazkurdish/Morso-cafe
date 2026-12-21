@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morso cafe | Digital Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #07130f;       /* کەسکێ زوموڕودی یێ گەلەک تۆخ */
+            --bg-card: #0e221b;       /* کەسکێ تاریک بۆ کارتێن ئایتمان */
+            --accent: #e07a38;        /* ڕەنگێ مسێ یێ گەرم (Copper) */
+            --border-soft: rgba(255, 255, 255, 0.07);
+        }
+        body {
+            font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: #f3f1eb;
+            overflow-x: hidden;
+        }
+        body.ltr-mode {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-header {
+            background: rgba(7, 19, 15, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .dish-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (min-width: 768px) {
+            .dish-card:hover {
+                transform: translateY(-6px);
+                border-color: rgba(224, 122, 56, 0.45);
+                box-shadow: 0 22px 40px -15px rgba(0, 0, 0, 0.65);
+            }
+        }
+    </style>
+</head>
+<body class="pb-12 selection:bg-[#e07a38] selection:text-white">
+
+    <!-- ناڤیگەیشنا سەرێ پەڕی -->
+    <nav class="sticky top-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center">
+                <h1 class="font-extrabold text-lg sm:text-xl text-[#f3f1eb] tracking-wide" id="nav-res-name">Morso cafe</h1>
+            </div>
+
+            <div class="flex items-center bg-[#0e221b] border border-white/10 p-1 rounded-full">
+                <button onclick="setLanguage('ku')" id="btn-ku" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-[#e07a38] text-white">کوردی</button>
+                <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-100/60 hover:text-white">عربي</button>
+                <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-100/60 hover:text-white">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- بەشێ بانەری -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        <div class="bg-[#0e221b] border border-white/10 rounded-[2rem] overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 order-2 lg:order-1">
+                <span class="inline-block bg-[#e07a38]/15 border border-[#e07a38]/30 text-[#e07a38] text-xs font-bold px-3.5 py-1 rounded-full mb-4" id="hero-badge">شیریناهیێن تایبەت و ڤەخوارنێن خۆش</span>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight" id="hero-title">Morso cafe — تاما ڕاستەقینە یا قەهوە و شیریناهیان</h2>
+                <p class="text-sm sm:text-base text-emerald-100/70 mt-4 leading-relaxed" id="hero-subtitle">ژ قەهوە و ڤەخوارنێن گەرم و تەزی هەتا خۆشترین کرێپ، پانکەیک و کێکێن تازە.</p>
+            </div>
+            <div class="lg:col-span-6 h-48 sm:h-64 lg:h-80 w-full relative order-1 lg:order-2 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80" alt="Morso Cafe Vibe" class="w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0e221b] via-transparent to-transparent"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- بەشێ لێگەڕیان و کاتیگۆریان (دگەل لیستەیا Dropdown) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 relative z-30">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div id="categories-container" class="flex flex-wrap gap-2.5 pb-1 order-2 md:order-1"></div>
+
+            <div class="relative w-full md:w-72 order-1 md:order-2">
+                <svg class="w-4 h-4 text-emerald-100/50 absolute top-3.5 start-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="search-input" onkeyup="renderMenu()" placeholder="ل ڤەخوارن یان شیریناهییەکێ بگەڕیێ..." class="w-full bg-[#0e221b] border border-white/10 rounded-2xl py-2.5 ps-10 pe-4 text-sm text-white placeholder-emerald-100/40 focus:outline-none focus:border-[#e07a38] transition">
+            </div>
+        </div>
+    </section>
+
+    <!-- لیستا ئایتمان -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+        <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+
+        <div id="empty-state" class="hidden text-center py-20 text-emerald-100/50">
+            <p class="text-base font-semibold" id="empty-text">هیچ ئایتمەک ب ڤی ناڤی نەهاتە دیتن!</p>
+        </div>
+    </main>
+
+    <!-- بەشێ ژێرییێ پەڕی (Footer: ناڤونیشان و ژمارا تەلەفۆنێ) -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div class="bg-[#0e221b] border border-white/10 rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-start">
+            <div>
+                <h3 class="text-xl font-extrabold text-white tracking-wide">Morso cafe</h3>
+                <p class="text-emerald-100/70 text-sm mt-2 flex items-center justify-center sm:justify-start gap-2">
+                    <span>📍</span>
+                    <span id="footer-address">دهوک - ماسیک، ل جادا پەیمانگەها دافنشی</span>
+                </p>
+            </div>
+            <div class="flex flex-col items-center sm:items-end gap-2">
+                <span class="text-xs text-emerald-100/50 font-semibold" id="footer-contact-label">بۆ پەیوەندی و داخوازیکرنێ</span>
+                <a href="tel:07518747963" dir="ltr" class="inline-flex items-center gap-2 bg-[#e07a38]/15 hover:bg-[#e07a38] border border-[#e07a38]/30 text-[#e07a38] hover:text-white px-5 py-2.5 rounded-full text-sm font-extrabold transition-all">
+                    <span>📞</span>
+                    <span>751 874 7963</span>
+                </a>
+            </div>
+        </div>
+        <p class="text-center text-xs text-emerald-100/35 mt-6">© 2026 Morso cafe</p>
+    </footer>
+
+    <!-- پەنجەرا هویربینییێ (Popup Modal) دگەل پاشبنەمایێ تەڵخ -->
+    <div id="item-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#030a08]/85 backdrop-blur-md p-0 sm:p-4 transition-opacity">
+        <div class="bg-[#0e221b] border border-white/10 w-full sm:max-w-lg rounded-t-[2rem] sm:rounded-[2rem] overflow-hidden shadow-2xl">
+            <div class="relative h-72 sm:h-96 w-full overflow-hidden bg-[#07130f]">
+                <img id="modal-bg-blur" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-110">
+                <img id="modal-img" src="" alt="" class="relative z-10 w-full h-full object-contain">
+                
+                <div class="absolute inset-0 z-20 bg-gradient-to-t from-[#0e221b] via-transparent to-transparent pointer-events-none"></div>
+                <button onclick="closeModal()" class="absolute z-30 top-4 end-4 bg-black/60 hover:bg-[#e07a38] text-white w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition">
+                    ✕
+                </button>
+                <span id="modal-badge" class="hidden absolute z-30 bottom-4 start-5 bg-[#e07a38] text-white text-xs font-bold px-3 py-1 rounded-full shadow"></span>
+            </div>
+            <div class="p-6">
+                <div class="flex justify-between items-start gap-3">
+                    <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
+                    <span id="modal-price" class="text-lg sm:text-xl font-extrabold text-[#e07a38] whitespace-nowrap"></span>
+                </div>
+                <p id="modal-desc" class="text-emerald-100/75 text-sm sm:text-base mt-3 leading-relaxed"></p>
+                
+                <div id="modal-meta" class="flex items-center gap-6 mt-6 pt-4 border-t border-white/10 text-xs sm:text-sm text-emerald-100/60">
+                    <div id="modal-time-wrap" class="flex items-center gap-2">
+                        <span>⏱️</span>
+                        <span id="modal-time"></span>
+                    </div>
+                    <div id="modal-cal-wrap" class="flex items-center gap-2">
+                        <span>🔥</span>
+                        <span id="modal-cal"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ku';
+        let currentCategory = 'all';
+        let currentSubCategory = 'all';
+        let openDropdownKey = null;
+
+        const uiText = {
+            ku: {
+                dir: 'rtl',
+                resName: 'Morso cafe',
+                heroBadge: 'شیریناهیێن تایبەت و ڤەخوارنێن خۆش',
+                heroTitle: 'Morso cafe — تاما ڕاستەقینە یا قەهوە و شیریناهیان',
+                heroSubtitle: 'ژ قەهوە و ڤەخوارنێن گەرم و تەزی هەتا خۆشترین کرێپ، پانکەیک و کێکێن تازە.',
+                searchPlaceholder: 'ل ڤەخوارن یان شیریناهییەکێ بگەڕیێ...',
+                emptyText: 'هیچ ئایتمەک ب ڤی ناڤی نەهاتە دیتن!',
+                popular: 'باشترین',
+                address: 'دهوک - ماسیک، ل جادا پەیمانگەها دافنشی',
+                contactLabel: 'بۆ پەیوەندی و داخوازیکرنێ',
+                categories: {
+                    all: 'هەمی',
+                    drinks: 'ڤەخوارن',
+                    dessert: 'شیرینی'
+                },
+                subCategories: {
+                    drinks: {
+                        all: 'هەمی ڤەخوارن',
+                        hot: 'ڤەخوارنێن گەرم',
+                        cold: 'ڤەخوارنێن تەزی'
+                    }
+                }
+            },
+            ar: {
+                dir: 'rtl',
+                resName: 'Morso cafe',
+                heroBadge: 'حلويات مميزة ومشروبات لذيذة',
+                heroTitle: 'Morso cafe — الطعم الحقيقي للقهوة والحلويات',
+                heroSubtitle: 'من القهوة والمشروبات الساخنة والباردة إلى ألذ الكريب، البانكيك والكيك الطازج.',
+                searchPlaceholder: 'ابحث عن مشروب أو حلى...',
+                emptyText: 'لم يتم العثور على أي صنف بهذا الاسم!',
+                popular: 'الأكثر طلباً',
+                address: 'دهوك - ماسيك، شارع معهد دافنشي',
+                contactLabel: 'للتواصل والطلب',
+                categories: {
+                    all: 'الكل',
+                    drinks: 'مشروبات',
+                    dessert: 'حلويات'
+                },
+                subCategories: {
+                    drinks: {
+                        all: 'كل المشروبات',
+                        hot: 'مشروبات ساخنة',
+                        cold: 'مشروبات باردة'
+                    }
+                }
+            },
+            en: {
+                dir: 'ltr',
+                resName: 'Morso cafe',
+                heroBadge: 'Signature Desserts & Drinks',
+                heroTitle: 'Morso cafe — The True Taste of Coffee & Sweets',
+                heroSubtitle: 'From hot and cold beverages to the freshest crepes, mini pancakes, and cakes.',
+                searchPlaceholder: 'Search for a drink or dessert...',
+                emptyText: 'No items found matching your search!',
+                popular: 'Popular',
+                address: 'Duhok - Masik, DaVinci Institute Street',
+                contactLabel: 'Contact & Orders',
+                categories: {
+                    all: 'All',
+                    drinks: 'Drinks',
+                    dessert: 'Desserts'
+                },
+                subCategories: {
+                    drinks: {
+                        all: 'All Drinks',
+                        hot: 'Hot Drinks',
+                        cold: 'Cold Drinks'
+                    }
+                }
+            }
+        };
+
+        // لیستا ئایتمان (هەمی د بن ئێک دا ڕێزکری ژ 1 هەتا 62)
+        const menuItems = [
+            // === ڤەخوارن -> گەرم (drinks / hot) ===
+            {
+                id: 1,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: true,
+                price: { ku: '1,500 د.ع', ar: '1,500 د.ع', en: '1,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/turkishcoffe.jpg',
+                name: { ku: 'Turkish Coffee', ar: 'قهوة تركية', en: 'Turkish Coffee' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 2,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '1,500 د.ع', ar: '1,500 د.ع', en: '1,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/qazwancoffe.jpg',
+                name: { ku: 'Qazwan Coffe', ar: 'قهوة البطم', en: 'Qazwan Coffe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 3,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: true,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/hotamaricano.jpg',
+                name: { ku: 'Hot Amaricano', ar: 'Hot Amaricano', en: 'Hot Amaricano' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 4,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: true,
+                price: { ku: '2,500 د.ع', ar: '2,500 د.ع', en: '2,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/double espresso.jpg',
+                name: { ku: 'Double espresso', ar: 'Double espresso', en: 'Double espresso' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 5,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '2,000 د.ع', ar: '2,000 د.ع', en: '2,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/singleespresso.jpg',
+                name: { ku: 'Single espresso', ar: 'Single espresso', en: 'Single espresso' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 6,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '2,000 د.ع', ar: '2,000 د.ع', en: '2,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/sahlab.jpg',
+                name: { ku: 'Sahlab', ar: 'Sahlab', en: 'Sahlab' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 7,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '2,500 د.ع', ar: '2,500 د.ع', en: '2,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/karaktea.jpg',
+                name: { ku: 'Karak Tea', ar: 'Karak Tea', en: 'Karak Tea' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 8,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/latte.jpg',
+                name: { ku: 'Latte', ar: 'Latte', en: 'Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 9,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/spanishlatte.jpg',
+                name: { ku: 'Spanish Latte', ar: 'Spanish Latte', en: 'Spanish Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 10,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/mocha.jpg',
+                name: { ku: 'Mocha', ar: 'Mocha', en: 'Mocha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 11,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/whitemocha.jpg',
+                name: { ku: 'White Mocha', ar: 'White Mocha', en: 'White Mocha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 12,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/caramellatte.jpg',
+                name: { ku: 'Caramel Latte', ar: 'Caramel Latte', en: 'Caramel Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 13,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/vanillalate.jpg',
+                name: { ku: 'Vanilla Latte', ar: 'Vanilla Latte', en: 'Vanilla Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 14,
+                category: 'drinks',
+                subCategory: 'hot',
+                popular: false,
+                price: { ku: '6,000 د.ع', ar: '6,000 د.ع', en: '6,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/v60.jpg',
+                name: { ku: 'V60', ar: 'V60', en: 'V60' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+
+            // === ڤەخوارن -> تەزی (drinks / cold) ===
+            {
+                id: 15,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '6,000 د.ع', ar: '6,000 د.ع', en: '6,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/coldbrew.jpg',
+                name: { ku: 'Cold Brew', ar: 'Cold Brew', en: 'Cold Brew' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 16,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icelatte.jpg',
+                name: { ku: 'Ice Latte', ar: 'Ice Latte', en: 'Ice Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 17,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/iceamaricano.jpg',
+                name: { ku: 'Ice Amaricano', ar: 'Ice Amaricano', en: 'Ice Amaricano' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 18,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icespanishlatte.jpg',
+                name: { ku: 'Ice Spanish Latte', ar: 'Ice Spanish Latte', en: 'Ice Spanish Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 19,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icecaramellatte.jpg',
+                name: { ku: 'Ice Caramel Latte', ar: 'Ice Caramel Latte', en: 'Ice Caramel Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 20,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icevanillalatte.jpg',
+                name: { ku: 'Ice Vanilla Latte', ar: 'Ice Vanilla Latte', en: 'Ice Vanilla Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 21,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icecoconutlatte.jpg',
+                name: { ku: 'Ice Coconut Latte', ar: 'Ice Coconut Latte', en: 'Ice Coconut Latte' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 22,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icemocha.jpg',
+                name: { ku: 'Ice Mocha', ar: 'Ice Mocha', en: 'Ice Mocha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 23,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/icewhitemocha.jpg',
+                name: { ku: 'Ice White Mocha', ar: 'Ice White Mocha', en: 'Ice White Mocha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 24,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/mangomojito.jpg',
+                name: { ku: 'Mango Mojito', ar: 'Mango Mojito', en: 'Mango Mojito' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 25,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/bluemojito.jpg',
+                name: { ku: 'Blue Mojito', ar: 'Blue Mojito', en: 'Blue Mojito' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 26,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/strawberrymojito.jpg',
+                name: { ku: 'Strawberry Mojito', ar: 'Strawberry Mojito', en: 'Strawberry Mojito' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 27,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/peachmojito.jpg',
+                name: { ku: 'Peach Mojito', ar: 'Peach Mojito', en: 'Peach Mojito' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 28,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/bluberrymojito.jpg',
+                name: { ku: 'Blueberry Mojito', ar: 'Blueberry Mojito', en: 'Blueberry Mojito' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 29,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/strawberrysmoothie.jpg',
+                name: { ku: 'Strawberry Smoothie', ar: 'Strawberry Smoothie', en: 'Strawberry Smoothie' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 30,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/mangosmoothie.jpg',
+                name: { ku: 'Mango Smoothie', ar: 'Mango Smoothie', en: 'Mango Smoothie' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 31,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/blueberrysmoothie.jpg',
+                name: { ku: 'Blueberry Smoothie', ar: 'Blueberry Smoothie', en: 'Blueberry Smoothie' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 32,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/vanillaicematcha.jpg',
+                name: { ku: 'Vanilla Ice Matcha', ar: 'Vanilla Ice Matcha', en: 'Vanilla Ice Matcha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 33,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/mangoicematcha.jpg',
+                name: { ku: 'Mango Ice Matcha', ar: 'Mango Ice Matcha', en: 'Mango Ice Matcha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 34,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/blueberryicematcha.jpg',
+                name: { ku: 'Blueberry Ice Matcha', ar: 'Blueberry Ice Matcha', en: 'Blueberry Ice Matcha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 35,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/kindericematcha.jpg',
+                name: { ku: 'Kinder Ice Matcha', ar: 'Kinder Ice Matcha', en: 'Kinder Ice Matcha' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 36,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/iceteamango.jpg',
+                name: { ku: 'Ice Tea Mango', ar: 'Ice Tea Mango', en: 'Ice Tea Mango' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 37,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/iceteastrawberry.jpg',
+                name: { ku: 'Ice Tea Strawberry', ar: 'Ice Tea Strawberry', en: 'Ice Tea Strawberry' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 38,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,500 د.ع', ar: '4,500 د.ع', en: '4,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/oreomilkshake.jpg',
+                name: { ku: 'Oreo MilkShake', ar: 'Oreo MilkShake', en: 'Oreo MilkShake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 39,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,500 د.ع', ar: '4,500 د.ع', en: '4,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/vanillamilkshake.jpg',
+                name: { ku: 'Vanilla MilkShake', ar: 'Vanilla MilkShake', en: 'Vanilla MilkShake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 40,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '4,500 د.ع', ar: '4,500 د.ع', en: '4,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/caramelmilkshake.jpg',
+                name: { ku: 'Caramel MilkShake', ar: 'Caramel MilkShake', en: 'Caramel MilkShake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 41,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/caramelfrappe.jpg',
+                name: { ku: 'Caramel Frappe', ar: 'Caramel Frappe', en: 'Caramel Frappe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 42,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/vanillafrappe.jpg',
+                name: { ku: 'Vanilla Frappe', ar: 'Vanilla Frappe', en: 'Vanilla Frappe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 43,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/nutellafrappe.jpg',
+                name: { ku: 'Nutella Frappe', ar: 'Nutella Frappe', en: 'Nutella Frappe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 44,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/sunsetberrymocktail.jpg',
+                name: { ku: 'Sunset Berry Mocktail', ar: 'Sunset Berry Mocktail', en: 'Sunset Berry Mocktail' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 45,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '5,000 د.ع', ar: '5,000 د.ع', en: '5,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/pinacoladamocktail.jpg',
+                name: { ku: 'Pinacolada Mocktail', ar: 'Pinacolada Mocktail', en: 'Pinacolada Mocktail' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 46,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/orangejuice.jpg',
+                name: { ku: 'Orange Juice', ar: 'Orange Juice', en: 'Orange Juice' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 47,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/lemonejuice.jpg',
+                name: { ku: 'Lemon Juice', ar: 'Lemon Juice', en: 'Lemon Juice' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 48,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/bananaandmilk.jpg',
+                name: { ku: 'Banana And Milk', ar: 'Banana And Milk', en: 'Banana And Milk' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 49,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/strawberryjuice.jpg',
+                name: { ku: 'Strawberry Juice', ar: 'Strawberry Juice', en: 'Strawberry Juice' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 50,
+                category: 'drinks',
+                subCategory: 'cold',
+                popular: false,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/mangojuice.jpg',
+                name: { ku: 'Mango Juice', ar: 'Mango Juice', en: 'Mango Juice' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+
+            // === شیرینی (dessert) ===
+            {
+                id: 51,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/nutelacrepe.jpg',
+                name: { ku: 'Nutela Crepe', ar: 'Nutela Crepe', en: 'Nutela Crepe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 52,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/kindercrepe.jpg',
+                name: { ku: 'Kinder Crepe', ar: 'Kinder Crepe', en: 'Kinder Crepe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 53,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/rullecrepe.jpg',
+                name: { ku: 'Rulle Crepe', ar: 'Rulle Crepe', en: 'Rulle Crepe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 54,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/fettuccinecrepe.jpg',
+                name: { ku: 'Fettuccine Crepe', ar: 'Fettuccine Crepe', en: 'Fettuccine Crepe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 55,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '3,000 د.ع', ar: '3,000 د.ع', en: '3,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/nutellaminipancake.jpg',
+                name: { ku: 'Nutella Mini Pancake', ar: 'Nutella Mini Pancake', en: 'Nutella Mini Pancake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 56,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/minipancakemixe.jpg',
+                name: { ku: 'Mini Pancake Mixe', ar: 'Mini Pancake Mixe', en: 'Mini Pancake Mixe' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 57,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '3,500 د.ع', ar: '3,500 د.ع', en: '3,500 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/kinderminipancake.jpg',
+                name: { ku: 'Kinder Mini Pancake', ar: 'Kinder Mini Pancake', en: 'Kinder Mini Pancake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 58,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/croissant.jpg',
+                name: { ku: 'Croissant', ar: 'Croissant', en: 'Croissant' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 59,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/donut.jpg',
+                name: { ku: 'Donut', ar: 'Donut', en: 'Donut' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 60,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/readvelvet.jpg',
+                name: { ku: 'Read Velvet', ar: 'Read Velvet', en: 'Read Velvet' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 61,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/chocolatecake.jpg',
+                name: { ku: 'Chocolate Cake', ar: 'Chocolate Cake', en: 'Chocolate Cake' },
+                desc: { ku: '', ar: '', en: '' }
+            },
+            {
+                id: 62,
+                category: 'dessert',
+                popular: true,
+                price: { ku: '4,000 د.ع', ar: '4,000 د.ع', en: '4,000 IQD' },
+                time: { ku: '', ar: '', en: '' },
+                calories: '',
+                image: 'images/lotuscake.jpg',
+                name: { ku: 'Lotus Cake', ar: 'Lotus Cake', en: 'Lotus Cake' },
+                desc: { ku: '', ar: '', en: '' }
+            }
+        ];
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = uiText[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = t.dir;
+            document.body.classList.toggle('ltr-mode', lang === 'en');
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('bg-[#e07a38]', 'text-white');
+                btn.classList.add('text-emerald-100/60');
+            });
+            document.getElementById(`btn-${lang}`).classList.add('bg-[#e07a38]', 'text-white');
+            document.getElementById(`btn-${lang}`).classList.remove('text-emerald-100/60');
+
+            document.getElementById('nav-res-name').innerText = t.resName;
+            document.getElementById('hero-badge').innerText = t.heroBadge;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
+            document.getElementById('empty-text').innerText = t.emptyText;
+            document.getElementById('footer-address').innerText = t.address;
+            document.getElementById('footer-contact-label').innerText = t.contactLabel;
+
+            openDropdownKey = null;
+            renderCategories();
+            renderMenu();
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            const cats = uiText[currentLang].categories;
+            const subCatsMap = uiText[currentLang].subCategories;
+            container.innerHTML = '';
+
+            Object.keys(cats).forEach(key => {
+                const subCatsObj = subCatsMap[key];
+                const isActive = currentCategory === key;
+                const isOpen = openDropdownKey === key;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'relative cat-dropdown-wrapper';
+
+                const btn = document.createElement('button');
+                let labelText = cats[key];
+                if (subCatsObj && isActive && currentSubCategory !== 'all' && subCatsObj[currentSubCategory]) {
+                    labelText = subCatsObj[currentSubCategory];
+                }
+
+                const arrowHtml = subCatsObj
+                    ? `<svg class="w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>`
+                    : '';
+
+                btn.innerHTML = `<span>${labelText}</span>${arrowHtml}`;
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    if (subCatsObj) {
+                        openDropdownKey = isOpen ? null : key;
+                        renderCategories();
+                    } else {
+                        currentCategory = key;
+                        currentSubCategory = 'all';
+                        openDropdownKey = null;
+                        renderCategories();
+                        renderMenu();
+                    }
+                };
+                btn.className = `flex items-center gap-1.5 px-5 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+                    isActive
+                    ? 'bg-[#e07a38] text-white shadow-lg shadow-[#e07a38]/25'
+                    : 'bg-[#0e221b] text-emerald-100/75 border border-white/10 hover:border-[#e07a38]/50'
+                }`;
+                wrapper.appendChild(btn);
+
+                if (subCatsObj && isOpen) {
+                    const dropdown = document.createElement('div');
+                    dropdown.className = 'absolute top-full mt-2 start-0 min-w-[175px] bg-[#0e221b] border border-white/15 rounded-2xl shadow-2xl shadow-black/70 overflow-hidden z-50 py-1.5';
+
+                    Object.keys(subCatsObj).forEach(subKey => {
+                        const isSubActive = isActive && currentSubCategory === subKey;
+                        const subBtn = document.createElement('button');
+                        subBtn.innerText = subCatsObj[subKey];
+                        subBtn.onclick = (e) => {
+                            e.stopPropagation();
+                            currentCategory = key;
+                            currentSubCategory = subKey;
+                            openDropdownKey = null;
+                            renderCategories();
+                            renderMenu();
+                        };
+                        subBtn.className = `w-full text-start px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors ${
+                            isSubActive
+                            ? 'bg-[#e07a38]/20 text-[#e07a38]'
+                            : 'text-emerald-100/80 hover:bg-white/5 hover:text-white'
+                        }`;
+                        dropdown.appendChild(subBtn);
+                    });
+
+                    wrapper.appendChild(dropdown);
+                }
+
+                container.appendChild(wrapper);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (openDropdownKey && !e.target.closest('.cat-dropdown-wrapper')) {
+                openDropdownKey = null;
+                renderCategories();
+            }
+        });
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const emptyState = document.getElementById('empty-state');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSub = currentSubCategory === 'all' || item.subCategory === currentSubCategory;
+                const nameText = (item.name && item.name[currentLang]) ? item.name[currentLang].toLowerCase() : '';
+                const descText = (item.desc && item.desc[currentLang]) ? item.desc[currentLang].toLowerCase() : '';
+                const matchesSearch = nameText.includes(searchTerm) || descText.includes(searchTerm);
+                return matchesCat && matchesSub && matchesSearch;
+            });
+
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const popularTag = item.popular 
+                    ? `<span class="absolute z-20 top-3 start-3 bg-[#e07a38] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">${uiText[currentLang].popular}</span>` 
+                    : '';
+
+                const rawDesc = (item.desc && item.desc[currentLang]) ? item.desc[currentLang].trim() : '';
+                const descHtml = (rawDesc && rawDesc !== '.') 
+                    ? `<p class="text-xs md:text-sm text-emerald-100/65 mt-1 line-clamp-2 leading-relaxed">${rawDesc}</p>` 
+                    : '';
+
+                const rawTime = (item.time && item.time[currentLang]) ? item.time[currentLang].trim() : '';
+                const timeHtml = rawTime 
+                    ? `<span class="text-[10px] md:text-xs text-emerald-100/60 bg-black/25 px-2.5 py-1 rounded-lg">⏱️ ${rawTime}</span>` 
+                    : '';
+
+                const card = document.createElement('div');
+                card.onclick = () => openModal(item);
+                card.className = 'dish-card rounded-3xl overflow-hidden cursor-pointer flex flex-row md:flex-col h-28 md:h-auto';
+                card.innerHTML = `
+                    <div class="relative w-28 sm:w-32 md:w-full h-full md:h-56 flex-shrink-0 overflow-hidden bg-[#07130f]">
+                        <img src="${item.image}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl opacity-45 scale-110">
+                        <img src="${item.image}" alt="${item.name[currentLang]}" class="relative z-10 w-full h-full object-contain transition-transform duration-500 hover:scale-105">
+                        ${popularTag}
+                    </div>
+                    <div class="flex-1 p-3.5 sm:p-5 flex flex-col justify-between min-w-0">
+                        <div>
+                            <h3 class="font-bold text-sm md:text-lg text-white truncate">${item.name[currentLang]}</h3>
+                            ${descHtml}
+                        </div>
+                        <div class="flex justify-between items-center mt-2 md:mt-4 md:pt-3 md:border-t md:border-white/10">
+                            <span class="text-[#e07a38] font-extrabold text-sm md:text-lg">${item.price[currentLang]}</span>
+                            ${timeHtml}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openModal(item) {
+            document.getElementById('modal-bg-blur').src = item.image;
+            document.getElementById('modal-img').src = item.image;
+            document.getElementById('modal-title').innerText = item.name[currentLang];
+            document.getElementById('modal-price').innerText = item.price[currentLang];
+
+            const rawDesc = (item.desc && item.desc[currentLang]) ? item.desc[currentLang].trim() : '';
+            const modalDesc = document.getElementById('modal-desc');
+            if (rawDesc && rawDesc !== '.') {
+                modalDesc.innerText = rawDesc;
+                modalDesc.classList.remove('hidden');
+            } else {
+                modalDesc.classList.add('hidden');
+            }
+
+            const rawTime = (item.time && item.time[currentLang]) ? item.time[currentLang].trim() : '';
+            const rawCal = item.calories ? item.calories.trim() : '';
+            const timeWrap = document.getElementById('modal-time-wrap');
+            const calWrap = document.getElementById('modal-cal-wrap');
+            const metaWrap = document.getElementById('modal-meta');
+
+            if (rawTime) {
+                document.getElementById('modal-time').innerText = rawTime;
+                timeWrap.classList.remove('hidden');
+            } else {
+                timeWrap.classList.add('hidden');
+            }
+
+            if (rawCal) {
+                document.getElementById('modal-cal').innerText = rawCal;
+                calWrap.classList.remove('hidden');
+            } else {
+                calWrap.classList.add('hidden');
+            }
+
+            if (!rawTime && !rawCal) {
+                metaWrap.classList.add('hidden');
+            } else {
+                metaWrap.classList.remove('hidden');
+            }
+
+            const badge = document.getElementById('modal-badge');
+            if (item.popular) {
+                badge.innerText = uiText[currentLang].popular;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('item-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('item-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('item-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        setLanguage('ku');
+    </script>
+</body>
+</html>
